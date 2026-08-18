@@ -1,0 +1,18 @@
+name: Ping Supabase Keep-Alive
+
+on:
+  schedule:
+    # Run every Monday, Wednesday, and Friday at 00:00 UTC
+    # This is frequent enough to prevent the 7-day inactivity pause
+    - cron: '0 0 * * 1,3,5'
+  workflow_dispatch: # Allows manual triggering from the GitHub Actions tab
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Keep-Alive Endpoint
+        run: |
+          # Replace 'https://ruangsembuh.id' with your actual production URL
+          # If you use a CRON_SECRET, append ?token=${{ secrets.CRON_SECRET }}
+          curl -f -s https://ruangsembuh.id/api/keep-alive || echo "Failed to ping, but continuing"
